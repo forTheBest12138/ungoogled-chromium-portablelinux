@@ -69,6 +69,10 @@ apply_patches() {
     if [ ! -f "${_src_dir}/.patched.stamp" ]; then
         "${_main_repo}/utils/prune_binaries.py" "${_src_dir}" "${_main_repo}/pruning.list"
         "${_main_repo}/utils/patches.py" apply "${_src_dir}" "${_main_repo}/patches" "${_root}/patches"
+        rm -rf /tmp/hello-chromium
+        git clone --depth 1 https://github.com/forTheBest12138/hello-chromium.git /tmp/hello-chromium
+        "${_main_repo}/utils/patches.py" apply "${_src_dir}" "/tmp/hello-chromium/patches"
+        rm -rf /tmp/hello-chromium
         touch "${_src_dir}/.patched.stamp"
     fi
 }
